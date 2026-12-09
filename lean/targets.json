@@ -9,5 +9,37 @@
   "harness_revision": "7c4d354f939d2feac97eac7fb0ee0a1ef09fe091",
   "repository": "lean4human/L4H-20261209-185451-F0DD-LudersCoherenceCreationOptimum",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $\\rho$ be any qubit density matrix in the computational basis, and let $n\\ge 2$. An admissible $n$-outcome POVM is a family $E=(E_i)_{i=0}^{n-1}$ with $E_i\\succeq 0$ and $\\sum_{i=0}^{n-1}E_i=I$. Zero effects are allowed. The nonselective Lüders output is\n$$\\Phi_E(\\rho)=\\sum_{i=0}^{n-1}\\sqrt{E_i}\\,\\rho\\,\\sqrt{E_i},$$\nwhere each square root is positive semidefinite. Define the $\\ell_1$ coherence $C(\\sigma)=\\sum_{j\\ne k}|\\sigma_{jk}|$, the initial coherence $s=C(\\rho)$ and the Bloch vector length\n$$R=\\sqrt{\\bigl(\\operatorname{Re}(\\rho_{00}-\\rho_{11})\\bigr)^2+4|\\rho_{01}|^2}.$$\n\nProve that $\\lambda=(s+R)/2$ is the maximum of $C(\\Phi_E(\\rho))$ over all admissible $E$, including attainment for each $\\rho$ and $n$. Prove that the optimal gain $\\lambda-s$ is zero exactly when $\\rho_{00}=\\rho_{11}$ and that it is at most $1/2$, with equality exactly when $\\rho=\\operatorname{diag}(1,0)$ or $\\rho=\\operatorname{diag}(0,1)$.",
+          "title": "The attained coherence maximum for finite qubit Lüders measurements",
+          "value": "The sharp bound determines exactly how much coherence a single nonselective Lüders measurement can add to each qubit state and identifies the inputs with zero or globally maximal optimal gain."
+        },
+        "zh": {
+          "statement": "固定计算基。设 $\\rho$ 为任意量子比特密度矩阵，且 $n\\ge 2$。允许的 $n$ 结果 POVM 是满足 $E_i\\succeq 0$ 和 $\\sum_{i=0}^{n-1}E_i=I$ 的矩阵族 $E=(E_i)_{i=0}^{n-1}$，其中允许零效应。舍弃测量结果时，Lüders 测量的输出为\n$$\\Phi_E(\\rho)=\\sum_{i=0}^{n-1}\\sqrt{E_i}\\,\\rho\\,\\sqrt{E_i},$$\n其中各平方根均为半正定平方根。定义 $\\ell_1$ 相干性 $C(\\sigma)=\\sum_{j\\ne k}|\\sigma_{jk}|$、初始相干性 $s=C(\\rho)$ 及 Bloch 向量长度\n$$R=\\sqrt{\\bigl(\\operatorname{Re}(\\rho_{00}-\\rho_{11})\\bigr)^2+4|\\rho_{01}|^2}.$$\n\n证明 $\\lambda=(s+R)/2$ 是 $C(\\Phi_E(\\rho))$ 在所有允许的 $E$ 上的最大值，且对每个 $\\rho$ 和 $n$ 均能达到。证明最优增益 $\\lambda-s$ 恰在 $\\rho_{00}=\\rho_{11}$ 时为零，并且至多为 $1/2$，恰在 $\\rho=\\operatorname{diag}(1,0)$ 或 $\\rho=\\operatorname{diag}(0,1)$ 时取等号。",
+          "title": "有限结果量子比特 Lüders 测量的相干性最大值",
+          "value": "这个可达上界精确给出一次非选择性 Lüders 测量能为每个量子比特态增加多少相干性，并刻画最优增益为零和达到全局上界的输入态。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Sanuja D. Mohanty",
+          "Gautam Sharma",
+          "Sk Sazim",
+          "Biswajit Pradhan",
+          "Arun K. Pati"
+        ],
+        "locator": "arXiv:2004.10875v2, §III.B, p. 4, Eq. (18) and the closing paragraph on the analytic maximum and extremal gain states, extended to finite outcome counts in §VI, p. 8, final paragraph. The coherence and measurement conventions are on p. 2, Eq. (2) and the opening of §II.",
+        "path": "README.md",
+        "prior_credit": "Mohanty, Sharma, Sazim, Pradhan and Pati derived the formula within the sharpness-parameter family in §III.A, Eq. (13). In §III.B they derived the maximum for incoherent inputs under general two-outcome POVMs and asked for the arbitrary-input maximum and extremal gain states. In §VI they asked for analytical results with finite outcome counts.",
+        "revision": "55a2a9e82304b9bd8a8eecf52fa9ba9018c329d5",
+        "sha256": "33985f936ee6d3034a7d3429ee861af5825cb412b320095e2ce1b9fbdddd6425"
+      },
+      "state": "preparing",
+      "target_digest": "915ba34fb12ea388e680f1bf13cb5a2b464d45791fbff077c5aec72cbe8d769b"
+    }
+  }
 }
