@@ -1,0 +1,127 @@
+{
+  "clauses": [
+    {
+      "excerpt": "The input satisfies $\\rho\\in\\mathbb{C}^{2\\times 2}$, $\\rho\\succeq 0$ and $\\operatorname{tr}(\\rho)=1$. The number of outcomes $n$ is a natural number with $n\\ge 2$. All effects act on the same qubit and obey the positivity and completeness conditions in the statement.",
+      "id": "input-domain",
+      "lean_fragment": "  ∀ (ρ : Matrix (Fin 2) (Fin 2) ℂ), (ρ.PosSemidef ∧ ρ.trace = 1) →\n    ∀ (n : ℕ), 2 ≤ n →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "An admissible $n$-outcome POVM is a family $E=(E_i)_{i=0}^{n-1}$ with $E_i\\succeq 0$ and $\\sum_{i=0}^{n-1}E_i=I$. Zero effects are allowed.",
+      "id": "admissible-effects",
+      "lean_fragment": "      IsGreatest {c : ℝ | ∃ e : Fin n → Matrix (Fin 2) (Fin 2) ℂ,\n        ((∀ i, (e i).PosSemidef) ∧ (∑ i, e i) = 1) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The nonselective Lüders output is\n$$\\Phi_E(\\rho)=\\sum_{i=0}^{n-1}\\sqrt{E_i}\\,\\rho\\,\\sqrt{E_i},$$\nwhere each square root is positive semidefinite.",
+      "id": "positive-root-update",
+      "lean_fragment": "noncomputable def ludersQubitOutput {n : ℕ} (e : Fin n → Matrix (Fin 2) (Fin 2) ℂ)\n    (ρ : Matrix (Fin 2) (Fin 2) ℂ) : Matrix (Fin 2) (Fin 2) ℂ :=\n  ∑ i, CFC.sqrt (e i) * ρ * CFC.sqrt (e i)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Define the $\\ell_1$ coherence $C(\\sigma)=\\sum_{j\\ne k}|\\sigma_{jk}|$",
+      "id": "coherence-definition",
+      "lean_fragment": "noncomputable def ludersQubitCoherence (ρ : Matrix (Fin 2) (Fin 2) ℂ) : ℝ :=\n  ∑ i, ∑ j, if i = j then 0 else ‖ρ i j‖",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "the Bloch vector length\n$$R=\\sqrt{\\bigl(\\operatorname{Re}(\\rho_{00}-\\rho_{11})\\bigr)^2+4|\\rho_{01}|^2}.$$",
+      "id": "bloch-length",
+      "lean_fragment": "noncomputable def ludersQubitBlochLength (ρ : Matrix (Fin 2) (Fin 2) ℂ) : ℝ :=\n  Real.sqrt ((ρ 0 0 - ρ 1 1).re ^ 2 + 4 * ‖ρ 0 1‖ ^ 2)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Prove that $\\lambda=(s+R)/2$ is the maximum of $C(\\Phi_E(\\rho))$ over all admissible $E$, including attainment for each $\\rho$ and $n$.",
+      "id": "attained-maximum",
+      "lean_fragment": "      let s := ludersQubitCoherence ρ\n      let optimum := (s + ludersQubitBlochLength ρ) / 2\n      IsGreatest {c : ℝ | ∃ e : Fin n → Matrix (Fin 2) (Fin 2) ℂ,\n        ((∀ i, (e i).PosSemidef) ∧ (∑ i, e i) = 1) ∧\n          c = ludersQubitCoherence (ludersQubitOutput e ρ)} optimum ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Prove that the optimal gain $\\lambda-s$ is zero exactly when $\\rho_{00}=\\rho_{11}$",
+      "id": "zero-optimal-gain",
+      "lean_fragment": "      (optimum - s = 0 ↔ ρ 0 0 = ρ 1 1) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Prove that the optimal gain $\\lambda-s$ is zero exactly when $\\rho_{00}=\\rho_{11}$ and that it is at most $1/2$",
+      "id": "sharp-gain-upper-bound",
+      "lean_fragment": "      optimum - s ≤ 1 / 2 ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "with equality exactly when $\\rho=\\operatorname{diag}(1,0)$ or $\\rho=\\operatorname{diag}(0,1)$.",
+      "id": "sharp-gain-equality",
+      "lean_fragment": "      (optimum - s = 1 / 2 ↔\n        ρ = Matrix.diagonal ![1, 0] ∨ ρ = Matrix.diagonal ![0, 1])",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-55a2a9e82304b9bd8a8eecf52fa9ba9018c329d5",
+  "reading": {
+    "en": {
+      "contribution": "The frozen target states the exact attained maximum from the input coherence and Bloch length, the equal-population criterion for zero optimal gain, the sharp gain bound of one half, and the two states at equality.",
+      "credit": "Sanuja D. Mohanty, Gautam Sharma, Sk Sazim, Biswajit Pradhan and Arun K. Pati derived the sharpness-family formula in Eq. (13) and the general two-outcome value for incoherent inputs in §III.B. Their arXiv v2 leaves the unrestricted arbitrary-input formula and gain classifications as questions and asks for finite-count analytic results. The full frozen statement is proved by the fixed TrureTuring result.",
+      "motivation": "A nonselective measurement can create computational-basis coherence even from an incoherent qubit. The optimization asks for the exact largest output coherence available at each input and finite outcome count.",
+      "statement": "Let $\\rho$ be any qubit density matrix in the computational basis, and let $n\\ge 2$. An admissible $n$-outcome POVM is a family $E=(E_i)_{i=0}^{n-1}$ with $E_i\\succeq 0$ and $\\sum_{i=0}^{n-1}E_i=I$. Zero effects are allowed. The nonselective Lüders output is\n$$\\Phi_E(\\rho)=\\sum_{i=0}^{n-1}\\sqrt{E_i}\\,\\rho\\,\\sqrt{E_i},$$\nwhere each square root is positive semidefinite. Define the $\\ell_1$ coherence $C(\\sigma)=\\sum_{j\\ne k}|\\sigma_{jk}|$, the initial coherence $s=C(\\rho)$ and the Bloch vector length\n$$R=\\sqrt{\\bigl(\\operatorname{Re}(\\rho_{00}-\\rho_{11})\\bigr)^2+4|\\rho_{01}|^2}.$$\n\nProve that $\\lambda=(s+R)/2$ is the maximum of $C(\\Phi_E(\\rho))$ over all admissible $E$, including attainment for each $\\rho$ and $n$. Prove that the optimal gain $\\lambda-s$ is zero exactly when $\\rho_{00}=\\rho_{11}$ and that it is at most $1/2$, with equality exactly when $\\rho=\\operatorname{diag}(1,0)$ or $\\rho=\\operatorname{diag}(0,1)$.",
+      "title": "The attained coherence maximum for finite qubit Lüders measurements"
+    },
+    "zh": {
+      "contribution": "冻结目标用初始相干性和 Bloch 向量长度给出可达的精确最大值，并刻画零增益的等对角条件、最优增益的尖锐上界及恰好达到该上界的两个输入态。",
+      "credit": "Sanuja D. Mohanty、Gautam Sharma、Sk Sazim、Biswajit Pradhan 与 Arun K. Pati 在式 (13) 求出带锐度参数测量族的最大值，在第 III.B 节求出非相干输入的一般两结果最值。arXiv v2 提出任意输入的解析最值与增益极端态问题，第 VI 节提出有限多结果推广。冻结命题的完整证明见 TrureTuring 的固定声明。",
+      "motivation": "舍弃测量结果后，非选择性测量仍可为非相干量子比特产生计算基相干性。这里求每个输入态与每个有限结果数所允许的最大输出相干性。",
+      "statement": "固定计算基。设 $\\rho$ 为任意量子比特密度矩阵，且 $n\\ge 2$。允许的 $n$ 结果 POVM 是满足 $E_i\\succeq 0$ 和 $\\sum_{i=0}^{n-1}E_i=I$ 的矩阵族 $E=(E_i)_{i=0}^{n-1}$，其中允许零效应。舍弃测量结果时，Lüders 测量的输出为\n$$\\Phi_E(\\rho)=\\sum_{i=0}^{n-1}\\sqrt{E_i}\\,\\rho\\,\\sqrt{E_i},$$\n其中各平方根均为半正定平方根。定义 $\\ell_1$ 相干性 $C(\\sigma)=\\sum_{j\\ne k}|\\sigma_{jk}|$、初始相干性 $s=C(\\rho)$ 及 Bloch 向量长度\n$$R=\\sqrt{\\bigl(\\operatorname{Re}(\\rho_{00}-\\rho_{11})\\bigr)^2+4|\\rho_{01}|^2}.$$\n\n证明 $\\lambda=(s+R)/2$ 是 $C(\\Phi_E(\\rho))$ 在所有允许的 $E$ 上的最大值，且对每个 $\\rho$ 和 $n$ 均能达到。证明最优增益 $\\lambda-s$ 恰在 $\\rho_{00}=\\rho_{11}$ 时为零，并且至多为 $1/2$，恰在 $\\rho=\\operatorname{diag}(1,0)$ 或 $\\rho=\\operatorname{diag}(0,1)$ 时取等号。",
+      "title": "有限结果量子比特 Lüders 测量的相干性最大值"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-185451-F0DD-LudersCoherenceCreationOptimum",
+  "review_scope": {
+    "boundary_cases": "The first case is n = 2. Additional indices may carry a zero effect. For n = 1 the forced identity effect gives the original coherence. The target includes the maximally mixed state with Bloch length zero, equal-diagonal states with possible nonzero initial coherence, and both pure incoherent states.",
+    "correspondence": {
+      "conclusion": "IsGreatest on the set of actual output coherences gives both attainment and the upper bound at (s + R)/2. The target also gives a zero-gain equivalence, a gain bound of one half and an equivalence between attaining that gain and being one of the two computational-basis projections.",
+      "correspondence": "The README hypotheses map to PosSemidef, trace = 1, Fin 2 and 2 ≤ n. Fin n indexes the effect family and the sum in the square-root update. The off-diagonal double sum, real square root, IsGreatest, and final conjunction implement the coherence, Bloch length, attained value, and three gain obligations in order.",
+      "definitions": "Equation (2) fixes the off-diagonal modulus sum. The opening of §II and Eq. (21) fix the positive-root nonselective update, and the opening of §III fixes finite completeness. The target defines s by the input coherence and R by the Euclidean length of the real Bloch vector in the same basis.",
+      "hypotheses": "Fix the computational qubit basis. Every complex two-by-two positive semidefinite matrix of trace one and every natural outcome count n at least two is admitted. The effects are indexed by Fin n, positive semidefinite, and sum to the matrix identity. Zero effects are allowed.",
+      "reviewer": "site-review-3rxXvAVUJkQzuiJYSGZxZSmMEBU2w3MEllq3wXDDtpY",
+      "scope": "The candidate settles one unread measurement on a single qubit. Eq. (13) supplies the formula for the paper’s sharpness-parameter family, and §III.B supplies the general two-outcome value for incoherent inputs. The universal attainment and gain classification for the frozen domain are credited to the fixed TrureTuring declaration. The random-sampling trend, successive measurements, and higher-dimensional questions lie outside this statement.",
+      "source_statement": "In arXiv:2004.10875v2, the closing paragraph of §III.B after Eq. (18) asks for the analytic maximum and the states with no gain or maximal gain. The final paragraph of §VI requests analytic results for finite outcome counts. The frozen statement records the explicit candidate answer for a single qubit Lüders measurement."
+    },
+    "dependencies": "The frozen Lean target imports Mathlib and uses positive semidefiniteness, trace, finite matrix sums, CFC.sqrt, complex modulus and real square root, and IsGreatest. The proof reference points to the separately pinned TrureTuring result. The paper’s numerical observations supply no hypotheses to the target.",
+    "domains": "The input and each effect are complex matrices indexed by Fin 2. Outcome counts are natural numbers and families have one slot for each index of Fin n. Matrix multiplication and the continuous functional calculus are taken on the qubit matrices. Coherences and gains belong to the real numbers.",
+    "nonvacuity": "The maximally mixed matrix is a qubit density matrix, and for every allowed n the identity effect together with n − 1 zero effects is admissible. Each of the two basis projections is also a density matrix and realizes the claimed sharp gain in the optimum.",
+    "preparer": "site-publication-55a2a9e82304b9bd8a8eecf52fa9ba9018c329d5",
+    "reviewer": "site-review-3rxXvAVUJkQzuiJYSGZxZSmMEBU2w3MEllq3wXDDtpY",
+    "source_sha256": "33985f936ee6d3034a7d3429ee861af5825cb412b320095e2ce1b9fbdddd6425",
+    "target_digest": "915ba34fb12ea388e680f1bf13cb5a2b464d45791fbff077c5aec72cbe8d769b"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Sanuja D. Mohanty",
+      "Gautam Sharma",
+      "Sk Sazim",
+      "Biswajit Pradhan",
+      "Arun K. Pati"
+    ],
+    "locator": "arXiv:2004.10875v2, §III.B, p. 4, Eq. (18) and the closing paragraph on the analytic maximum and extremal gain states, extended to finite outcome counts in §VI, p. 8, final paragraph. The coherence and measurement conventions are on p. 2, Eq. (2) and the opening of §II.",
+    "path": "README.md",
+    "prior_credit": "Mohanty, Sharma, Sazim, Pradhan and Pati derived the formula within the sharpness-parameter family in §III.A, Eq. (13). In §III.B they derived the maximum for incoherent inputs under general two-outcome POVMs and asked for the arbitrary-input maximum and extremal gain states. In §VI they asked for analytical results with finite outcome counts.",
+    "revision": "55a2a9e82304b9bd8a8eecf52fa9ba9018c329d5",
+    "sha256": "33985f936ee6d3034a7d3429ee861af5825cb412b320095e2ce1b9fbdddd6425"
+  },
+  "source_digest": "33985f936ee6d3034a7d3429ee861af5825cb412b320095e2ce1b9fbdddd6425",
+  "sources": {
+    "README.md": {
+      "sha256": "33985f936ee6d3034a7d3429ee861af5825cb412b320095e2ce1b9fbdddd6425"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped BigOperators ComplexOrder MatrixOrder\nopen Matrix\n\n/-- The sum of the off-diagonal moduli in the computational basis. -/\nnoncomputable def ludersQubitCoherence (ρ : Matrix (Fin 2) (Fin 2) ℂ) : ℝ :=\n  ∑ i, ∑ j, if i = j then 0 else ‖ρ i j‖\n\n/-- The output of a nonselective measurement using the positive square roots of its effects. -/\nnoncomputable def ludersQubitOutput {n : ℕ} (e : Fin n → Matrix (Fin 2) (Fin 2) ℂ)\n    (ρ : Matrix (Fin 2) (Fin 2) ℂ) : Matrix (Fin 2) (Fin 2) ℂ :=\n  ∑ i, CFC.sqrt (e i) * ρ * CFC.sqrt (e i)\n\n/-- The length of the Bloch vector of a qubit state in the computational basis. -/\nnoncomputable def ludersQubitBlochLength (ρ : Matrix (Fin 2) (Fin 2) ℂ) : ℝ :=\n  Real.sqrt ((ρ 0 0 - ρ 1 1).re ^ 2 + 4 * ‖ρ 0 1‖ ^ 2)\n\n/-- The attained maximum and the extremal optimal gains for each finite outcome count. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (ρ : Matrix (Fin 2) (Fin 2) ℂ), (ρ.PosSemidef ∧ ρ.trace = 1) →\n    ∀ (n : ℕ), 2 ≤ n →\n      let s := ludersQubitCoherence ρ\n      let optimum := (s + ludersQubitBlochLength ρ) / 2\n      IsGreatest {c : ℝ | ∃ e : Fin n → Matrix (Fin 2) (Fin 2) ℂ,\n        ((∀ i, (e i).PosSemidef) ∧ (∑ i, e i) = 1) ∧\n          c = ludersQubitCoherence (ludersQubitOutput e ρ)} optimum ∧\n      (optimum - s = 0 ↔ ρ 0 0 = ρ 1 1) ∧\n      optimum - s ≤ 1 / 2 ∧\n      (optimum - s = 1 / 2 ↔\n        ρ = Matrix.diagonal ![1, 0] ∨ ρ = Matrix.diagonal ![0, 1])\n",
+    "state": "preparing",
+    "target_digest": "915ba34fb12ea388e680f1bf13cb5a2b464d45791fbff077c5aec72cbe8d769b"
+  },
+  "target_id": "proposition"
+}

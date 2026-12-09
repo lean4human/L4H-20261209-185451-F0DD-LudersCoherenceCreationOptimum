@@ -1,0 +1,121 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The domain includes rank-one inputs and the maximally mixed state. The first outcome count is two, with n = 1 excluded.",
+      "clause": "input-domain",
+      "conclusion": "This domain applies to the maximum, attainment and each gain statement, since the quantifiers precede the whole conjunction.",
+      "definitions": "Fin 2 in each matrix index fixes the computational-basis coordinates, and the matrix trace is the sum of its diagonal entries.",
+      "dependencies": "The domain uses Mathlib’s Matrix.PosSemidef and Matrix.trace over complex matrices with two row and two column indices.",
+      "hypotheses": "Positive semidefiniteness and trace one express exactly the normalized density-matrix hypothesis. The separate outcome hypothesis is 2 ≤ n.",
+      "nonvacuity": "The matrix with both diagonal entries one half and zero off-diagonal entries satisfies the state hypotheses at each allowed count.",
+      "quantifiers": "The outer quantifier independently ranges over all complex qubit density matrices and all natural n with n at least two.",
+      "scope_and_credit": "The qubit Bloch-state setting is used in §§III.A–B and the finite-outcome extension comes from the final paragraph of §VI.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For n = 2 the set includes complementary projections. For n greater than two one may occupy the extra slots with zero effects.",
+      "clause": "admissible-effects",
+      "conclusion": "The candidate set ranges over output coherences of precisely the admissible effect families in the frozen statement.",
+      "definitions": "Every effect is a complex qubit matrix. Its positivity is PosSemidef and the finite sum of effects is the matrix identity 1.",
+      "dependencies": "The effect predicate uses finite sums and matrix positivity from Mathlib. In this matrix type the numeral 1 denotes the identity.",
+      "hypotheses": "The POVM requirements are positivity and completeness. They allow zero or repeated effects, consistently with the paper’s non-strict positivity.",
+      "nonvacuity": "Place the identity in the first slot and zero in all other slots for an admissible family at every n at least two.",
+      "quantifiers": "For each n the candidate set uses one matrix family indexed by Fin n, and its positivity condition applies at every index.",
+      "scope_and_credit": "The opening of §II and the start of §III define the positive and complete measurement effects. Fin n replaces the paper’s one-based indexing.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A zero effect contributes zero. With one identity effect and other effects zero the update leaves the input state unchanged.",
+      "clause": "positive-root-update",
+      "conclusion": "The resulting matrix is the single unread measurement output used in all output coherence comparisons.",
+      "definitions": "Each term is the effect’s positive semidefinite square root, followed by the input matrix and the same square root.",
+      "dependencies": "The update uses CFC.sqrt, matrix multiplication, and a finite sum. Positivity ensures the square roots are the required positive roots.",
+      "hypotheses": "On the admissible positive semidefinite effects, CFC.sqrt represents the positive matrix square root in the stated rule.",
+      "nonvacuity": "Complementary computational-basis projectors give a valid Lüders measurement. Their positive roots are the projectors themselves.",
+      "quantifiers": "For each input and each admissible effect family the update sums a term for every finite outcome once.",
+      "scope_and_credit": "The source is the opening of §II and the channel in Eq. (21). The measurement outcome is discarded and no outcome-dependent unitary is inserted.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Every diagonal matrix has coherence zero. For a Hermitian qubit matrix the two off-diagonal entries have the same modulus.",
+      "clause": "coherence-definition",
+      "conclusion": "In the target the input value is s, and the same function evaluated on the Lüders output defines the attainable coherence values.",
+      "definitions": "The finite double sum contributes zero for equal indices and the complex modulus for unequal indices, exactly the off-diagonal sum.",
+      "dependencies": "The only operations defining this function are the two sums over Fin 2, equality of indices, and the complex norm.",
+      "hypotheses": "The formula is defined on complex qubit matrices and requires no hypothesis of vanishing initial coherence.",
+      "nonvacuity": "The pure equal-superposition qubit has off-diagonal entries one half and one half, so the definition also gives positive coherence.",
+      "quantifiers": "The same coherence function applies to the input matrix and every candidate output matrix in the fixed computational basis.",
+      "scope_and_credit": "This is the ℓ₁ coherence introduced in Eq. (2) of the paper and used for the optimization in §III.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The maximally mixed state gives R = 0, and the two pure computational-basis states each give R = 1.",
+      "clause": "bloch-length",
+      "conclusion": "Real.sqrt takes the nonnegative square root of the sum of squares, giving the Bloch length used in the optimum.",
+      "definitions": "The real diagonal difference is the third Bloch coordinate. The squared length of the two transverse coordinates is four times the squared upper off-diagonal modulus.",
+      "dependencies": "The definition uses Complex.re, the complex norm and Real.sqrt. The square applies to the real diagonal difference as a whole.",
+      "hypotheses": "Positive semidefiniteness implies Hermiticity, so the two diagonal entries are real and the real part yields their full difference.",
+      "nonvacuity": "These density matrices exhibit both zero and nonzero lengths, with no division by R in the target definition.",
+      "quantifiers": "The Bloch length is evaluated on every admissible input, including diagonal, mixed, and pure qubit density matrices.",
+      "scope_and_credit": "The coordinates match the Bloch-vector length in §III.A, Eq. (13). The frozen symbol R names the full length, while §III.B uses R for the transverse complex coordinate.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The statement includes n = 2 and any greater finite count. The mixed center has s = R = 0, and an identity measurement is admissible there.",
+      "clause": "attained-maximum",
+      "conclusion": "IsGreatest requires membership of the proposed value in the set and an upper bound on all members. These are the attainment and bound obligations.",
+      "definitions": "The value is half the sum of the input coherence s and the Bloch length R. The set members are actual output coherences.",
+      "dependencies": "The set uses the frozen coherence and Lüders functions, and the proposed value uses the frozen Bloch length. IsGreatest provides the two assertions.",
+      "hypotheses": "The same state and outcome hypotheses govern the attainable-set membership and universal inequality. Each witnessing family obeys positivity and completeness.",
+      "nonvacuity": "The identity effect and zero effects give an output for each input and n, and the greatest-element clause supplies a witness at the optimum.",
+      "quantifiers": "For each density matrix and each allowed n the proposed value bounds every admissible E, and a possibly input-dependent E attains it.",
+      "scope_and_credit": "Eq. (13) gives this expression for the one-parameter family, and §III.B gives the incoherent-input two-outcome value. Its unrestricted arbitrary-input validity at each allowed n answers §III.B and §VI and is credited to TrureTuring’s result.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The maximally mixed state and the pure equal-superposition state both have equal diagonal entries, though their initial coherences differ.",
+      "clause": "zero-optimal-gain",
+      "conclusion": "Both directions are required. The optimum has zero gain exactly when the computational-basis populations agree.",
+      "definitions": "The gain is the maximum output coherence minus the initial coherence. Equality of the two diagonal entries is equality in the complex matrix.",
+      "dependencies": "The clause uses the attained optimum and its input coherence baseline. The fixed TrureTuring result includes the corresponding iff statement.",
+      "hypotheses": "The trace-one and positive semidefinite hypotheses ensure that the two diagonal matrix entries appearing in the equality are real.",
+      "nonvacuity": "Equal-population states satisfy the zero-gain criterion, while either pure computational-basis state realizes the opposite case.",
+      "quantifiers": "The equivalence holds for every admissible input and every allowed number of outcome slots.",
+      "scope_and_credit": "The paper observes the r₃ = 0 case for the restricted family after Eq. (13) and asks for the general two-outcome classification after Eq. (18).",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The maximally mixed state gives zero gain, and the two computational-basis projections are admitted at the upper endpoint.",
+      "clause": "sharp-gain-upper-bound",
+      "conclusion": "The inequality is optimum − s ≤ 1/2. Together with the equality clause it is a sharp, input-independent gain bound.",
+      "definitions": "The bounded scalar is optimum minus s, with optimum equal to the attained output value and s equal to the input coherence.",
+      "dependencies": "The ≤ relation is on real numbers. The fixed TrureTuring result supplies this conjunct and retains the stated gain subtraction.",
+      "hypotheses": "The density-matrix and outcome assumptions remain in force, and no additional restriction on purity or initial coherence is imposed.",
+      "nonvacuity": "The equality clause supplies admissible states reaching one half, and IsGreatest supplies an attaining measurement at each allowed n.",
+      "quantifiers": "For all input states and each outcome count in the frozen domain the optimal gain is bounded by the same real constant.",
+      "scope_and_credit": "The paper derives one half for pure incoherent inputs and reports the upper line in §III.B. The analytic universal bound in the frozen scope is credited to TrureTuring.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The pure computational-basis projections attain the endpoint. The equal-superposition state gives the distinct zero-gain case.",
+      "clause": "sharp-gain-equality",
+      "conclusion": "A gain of exactly one half occurs if and only if the input equals one of the two stated density matrices.",
+      "definitions": "The two matrices are diagonal with lists (1, 0) and (0, 1), giving the two pure states of the computational basis.",
+      "dependencies": "Matrix.diagonal constructs the exact equality cases. The fixed TrureTuring result closes this final iff conjunct.",
+      "hypotheses": "The state normalization and positivity persist throughout both directions, and each of the two concrete diagonal matrices satisfies them.",
+      "nonvacuity": "Both diagonal projections are admissible choices of input, and attainment holds for each of them and any n at least two.",
+      "quantifiers": "For each density matrix and each admissible outcome count the gain equality and the stated disjunction imply each other.",
+      "scope_and_credit": "The projections already appear as extremal incoherent states in §III.A and §III.B. The global equality characterization on the frozen domain answers the closing question of §III.B.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "3ed4b8112d5f4cf05c226dcc9b75eb4090b5b9e098bda19dd238d383903b77ac",
+  "repository": "lean4human/L4H-20261209-185451-F0DD-LudersCoherenceCreationOptimum",
+  "reviewer_operation": "site-review-3rxXvAVUJkQzuiJYSGZxZSmMEBU2w3MEllq3wXDDtpY",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen README’s original statement and assumptions are covered by nine separately anchored obligations. They preserve the input and effect domains, completeness, the positive-root update, coherence and Bloch coordinates, the attained greatest output, and all three gain clauses. These cover the arbitrary-input question after Eq. (18) and the finite-outcome extension in §VI for a single qubit. The restricted value in Eq. (13) and the general two-outcome incoherent value retain the paper’s credit. Figure 3’s random-sample trend, Figure 4’s sequential measurement, and the higher-dimensional questions have distinct scopes and remain outside this audit.",
+  "source_digest": "33985f936ee6d3034a7d3429ee861af5825cb412b320095e2ce1b9fbdddd6425",
+  "target_id": "proposition"
+}
