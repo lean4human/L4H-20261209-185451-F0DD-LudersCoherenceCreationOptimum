@@ -24,6 +24,30 @@
           "value": "这个可达上界精确给出一次非选择性 Lüders 测量能为每个量子比特态增加多少相干性，并刻画最优增益为零和达到全局上界的输入态。"
         }
       },
+      "review": {
+        "boundary_cases": "The first case is n = 2. Additional indices may carry a zero effect. For n = 1 the forced identity effect gives the original coherence. The target includes the maximally mixed state with Bloch length zero, equal-diagonal states with possible nonzero initial coherence, and both pure incoherent states.",
+        "correspondence": {
+          "conclusion": "IsGreatest on the set of actual output coherences gives both attainment and the upper bound at (s + R)/2. The target also gives a zero-gain equivalence, a gain bound of one half and an equivalence between attaining that gain and being one of the two computational-basis projections.",
+          "correspondence": "The README hypotheses map to PosSemidef, trace = 1, Fin 2 and 2 ≤ n. Fin n indexes the effect family and the sum in the square-root update. The off-diagonal double sum, real square root, IsGreatest, and final conjunction implement the coherence, Bloch length, attained value, and three gain obligations in order.",
+          "definitions": "Equation (2) fixes the off-diagonal modulus sum. The opening of §II and Eq. (21) fix the positive-root nonselective update, and the opening of §III fixes finite completeness. The target defines s by the input coherence and R by the Euclidean length of the real Bloch vector in the same basis.",
+          "hypotheses": "Fix the computational qubit basis. Every complex two-by-two positive semidefinite matrix of trace one and every natural outcome count n at least two is admitted. The effects are indexed by Fin n, positive semidefinite, and sum to the matrix identity. Zero effects are allowed.",
+          "reviewer": "site-review-3rxXvAVUJkQzuiJYSGZxZSmMEBU2w3MEllq3wXDDtpY",
+          "scope": "The candidate settles one unread measurement on a single qubit. Eq. (13) supplies the formula for the paper’s sharpness-parameter family, and §III.B supplies the general two-outcome value for incoherent inputs. The universal attainment and gain classification for the frozen domain are credited to the fixed TrureTuring declaration. The random-sampling trend, successive measurements, and higher-dimensional questions lie outside this statement.",
+          "source_statement": "In arXiv:2004.10875v2, the closing paragraph of §III.B after Eq. (18) asks for the analytic maximum and the states with no gain or maximal gain. The final paragraph of §VI requests analytic results for finite outcome counts. The frozen statement records the explicit candidate answer for a single qubit Lüders measurement."
+        },
+        "dependencies": "The frozen Lean target imports Mathlib and uses positive semidefiniteness, trace, finite matrix sums, CFC.sqrt, complex modulus and real square root, and IsGreatest. The proof reference points to the separately pinned TrureTuring result. The paper’s numerical observations supply no hypotheses to the target.",
+        "domains": "The input and each effect are complex matrices indexed by Fin 2. Outcome counts are natural numbers and families have one slot for each index of Fin n. Matrix multiplication and the continuous functional calculus are taken on the qubit matrices. Coherences and gains belong to the real numbers.",
+        "evidence": {
+          "audit_sha256": "d50fbb763e4bd34637105327529f3e4a537bde06f1c4e2d4283b86b1e74110c4",
+          "owner_pull_request": 1,
+          "proposal_sha256": "3ed4b8112d5f4cf05c226dcc9b75eb4090b5b9e098bda19dd238d383903b77ac"
+        },
+        "nonvacuity": "The maximally mixed matrix is a qubit density matrix, and for every allowed n the identity effect together with n − 1 zero effects is admissible. Each of the two basis projections is also a density matrix and realizes the claimed sharp gain in the optimum.",
+        "preparer": "site-publication-55a2a9e82304b9bd8a8eecf52fa9ba9018c329d5",
+        "reviewer": "site-review-3rxXvAVUJkQzuiJYSGZxZSmMEBU2w3MEllq3wXDDtpY",
+        "source_sha256": "33985f936ee6d3034a7d3429ee861af5825cb412b320095e2ce1b9fbdddd6425",
+        "target_digest": "915ba34fb12ea388e680f1bf13cb5a2b464d45791fbff077c5aec72cbe8d769b"
+      },
       "source": {
         "authors": [
           "Sanuja D. Mohanty",
@@ -38,7 +62,7 @@
         "revision": "55a2a9e82304b9bd8a8eecf52fa9ba9018c329d5",
         "sha256": "33985f936ee6d3034a7d3429ee861af5825cb412b320095e2ce1b9fbdddd6425"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "915ba34fb12ea388e680f1bf13cb5a2b464d45791fbff077c5aec72cbe8d769b"
     }
   }
